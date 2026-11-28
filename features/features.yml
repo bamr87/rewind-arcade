@@ -90,3 +90,12 @@ features:
     prd: ["§1.1"]
     surface: docs
     docs: "docs/constitution.md"
+  - id: ARCADE-008
+    title: "Distribute the 3D command-line dungeon crawl"
+    description: "Planned: the arcade site hosts the web build of the command-line dungeon crawl, playable from a static host with no backend. Rewind Arcade is the DISTRIBUTION in a three-repository alignment: bashcrawl is the source of the dungeon and GodotGo's games/shellkeep is the engine that builds it. The build is fetched from a pinned release into vendor/ by a script and served beside the app the way EmulatorJS is, never committed (NFR3), launched from the frontend in its own frame, and shown with its licence (GPL-3.0 when it bundles bashcrawl's content) and a link to its source; bashcrawl's site links here. A native TypeScript port (godotgo games/shellkeep/PORTING.md) is a later route and needs the engine to pass typed text to a game. Hub roadmap FF-NEW:command-line-dungeon-alignment."
+    implemented: false
+    status: planned
+    prd: [FR3]
+    surface: ui
+    link: "arcade"
+    docs: "PRD.md"
