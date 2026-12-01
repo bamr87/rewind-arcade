@@ -222,9 +222,10 @@ test_hotkeys_are_resolved_per_controller_profile() {
   bt="$(cat "$SB/ra/autoconfig/udev/retropi-xbox-wireless-bluetooth.cfg")"
   x360="$(cat "$SB/ra/autoconfig/udev/retropi-xbox360.cfg")"
   overlay="$(cat "$SB/build/retroarch-retropi.cfg")"
-  # Select+Start are 10/11 on the Bluetooth layout and 6/7 on the 360 pad.
-  assert_contains "$bt" 'input_enable_hotkey_btn = "10"'
-  assert_contains "$bt" 'input_exit_emulator_btn = "11"'
+  # Select+Start are 16/17 on the Bluetooth layout (RetroArch's udev driver
+  # counts the pad's six KEY_UP..KEY_DOWN keys first) and 6/7 on the 360 pad.
+  assert_contains "$bt" 'input_enable_hotkey_btn = "16"'
+  assert_contains "$bt" 'input_exit_emulator_btn = "17"'
   assert_contains "$x360" 'input_enable_hotkey_btn = "6"'
   assert_contains "$x360" 'input_exit_emulator_btn = "7"'
   # The global raw numbers would override the profiles.
