@@ -62,6 +62,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [ARCADE-005](features/features.yml) | Tests that enforce the system-id map across pillars | shipped | [`catalog/tests`](catalog/tests) · [`README.md`](README.md) | FR1 |
 | [ARCADE-006](features/features.yml) | Arcade front-end baseline: skip link, not-found pages, meta, tokens, feedback | shipped | [`arcade/src/App.tsx`](arcade/src/App.tsx) · [`arcade/README.md`](arcade/README.md) | TBD |
 | [ARCADE-007](features/features.yml) | Missions in constitution §1 | planned | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
+| [ARCADE-008](features/features.yml) | Distribute the 3D command-line dungeon crawl | planned | [`arcade`](arcade) · [`PRD.md`](PRD.md) | FR3 |
 
 **Requirement → feature trace**
 
@@ -71,6 +72,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | NFR2 | ARCADE-003 |
 | FR1 | ARCADE-005 |
 | §1.1 | ARCADE-007 |
+| FR3 | ARCADE-008 |
 <!-- features:end -->
 
 ## 5. Requirements
@@ -79,6 +81,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 
 - FR1: System ids must match across registry, emulate configs and catalog platforms
 - FR2: Catalog `fetch` retrieves metadata only
+- FR3 (planned): The arcade site distributes the 3D command-line dungeon crawl: it hosts the web build the GodotGo engine produces from bashcrawl's dungeon, playable from a static host with no backend, without committing the build
 
 **Non-functional**
 
@@ -95,6 +98,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 ## 7. Roadmap / open questions
 
 - Release cadence and which pillar is primary: TBD
+- **Planned — Rewind Arcade as the distribution for the command-line dungeon ([ARCADE-008](features/features.yml), FR3).** Three repositories hold parts of one idea and are to be aligned by role: [bashcrawl](https://github.com/bamr87/bashcrawl) is the **source** (the dungeon and the curriculum), [GodotGo](https://github.com/bamr87/godotgo) is the **engine** (`games/shellkeep` plays it in 3D and exports a web build), and Rewind Arcade is the **distribution**: the build is hosted here and bashcrawl's site links to it. Approach: treat the build like EmulatorJS, a runtime that is fetched and served, not source that is written here. A script copies a pinned release into `vendor/`, a Vite plugin serves it and copies it into `dist/`, and the frontend launches it in its own frame. Open questions: mission 2 in the constitution describes the play pillar as original client-side recreations, and a hosted build is client-side but not a recreation written against the engine contract, so it is a new kind of entry and needs its own place in the frontend; a build that bundles bashcrawl's GPL-3.0 content must show that licence and a source link, and the maintainer confirms that hosting it beside this MIT site is acceptable before it ships; the build's size and its keyboard needs (it is played by typing) must be checked on mobile. A native TypeScript port is described in GodotGo's `games/shellkeep/PORTING.md`; it is a later route and needs the engine to pass typed text to a game, which today's key handling does not. The cross-repository item is the hub roadmap `FF-NEW:command-line-dungeon-alignment` in [bamr87/bamr87](https://github.com/bamr87/bamr87/tree/main/_data).
 - Idea (not scheduled): emulate and build the arcade on a Raspberry Pi. Develop on a Mac in a generic ARM VM (QEMU or UTM on Apple Silicon, e.g. `qemu-system-aarch64 -M virt -accel hvf -cpu host`) running Raspberry Pi OS 64-bit (2026-10-06, Debian 13 Trixie) with a generic Debian arm64 kernel, then deploy to real Pi hardware. Model note: Pi 3 and Pi 4 have closer-to-board QEMU models (`raspi3b`, `raspi4b`; slower and limited, Pi 4 capped at 2 GiB with no PCIe/Ethernet), and no free tool emulates the Pi 5 board. On any model, GPIO (arcade controls), camera and GPU need real hardware, and the VM usually runs faster than a real Pi, so performance must be validated on the device. Sources: [QEMU Raspberry Pi boards](https://www.qemu.org/docs/master/system/arm/raspi.html), [Raspberry Pi OS](https://www.raspberrypi.com/software/operating-systems/), [UTM #7608](https://github.com/utmapp/UTM/pull/7608).
 
 ## 8. Links
