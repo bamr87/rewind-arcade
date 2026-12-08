@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/bamr87/rewind-arcade/compare/v0.3.0...v0.3.1) (2026-12-07)
+
+
+### Fixed
+
+* **emulate:** use RetroArch udev button numbers for the Bluetooth Xbox pad ([#75](https://github.com/bamr87/rewind-arcade/issues/75)) ([3901666](https://github.com/bamr87/rewind-arcade/commit/3901666a66f7d8dfbed0adea3ce81739fc63932b))
+
 ## [0.3.0](https://github.com/bamr87/rewind-arcade/compare/v0.2.0...v0.3.0) (2026-11-18)
 
 
