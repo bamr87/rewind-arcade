@@ -35,7 +35,7 @@ run_arcade() {
   step "arcade.yml / build"
   need npm
   need node
-  (cd "$ROOT/arcade" && npm install --no-audit --no-fund && npm run build)
+  (cd "$ROOT/arcade" && npm install --no-audit --no-fund && npm run build && npm run play:all)
 }
 
 run_catalog() {
@@ -148,7 +148,7 @@ run_act() {
 list_jobs() {
   cat <<'EOF'
 workflow          native                         act
-arcade.yml        npm install && npm run build   full
+arcade.yml        npm install && build + play:all  full
 catalog.yml       make -C catalog check          full
 emulate.yml       host test + lint               ubuntu test + lint
                   --docker: debian + arm64

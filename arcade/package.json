@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build && node tools/emit-version.mjs",
     "preview": "vite preview",
     "emulatorjs": "node tools/fetch-emulatorjs.mjs",
+    "play:all": "node tools/play-all.mjs",
     "play:skifree": "node tools/play-skifree.mjs",
     "play:pellet-panic": "node tools/play-pellet-panic.mjs",
     "play:silo-sentinel": "node tools/play-silo-sentinel.mjs",
