@@ -37,3 +37,5 @@ jobs:
           node-version: 20
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      # The headless bots (tools/play-*.mjs) are the arcade's rule suite.
+      - run: npm run play:all
