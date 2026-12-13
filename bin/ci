@@ -35,7 +35,7 @@ run_arcade() {
   step "arcade.yml / build"
   need npm
   need node
-  (cd "$ROOT/arcade" && npm install --no-audit --no-fund && npm run build && npm run play:all)
+  (cd "$ROOT/arcade" && npm install --no-audit --no-fund && npm run build && npm run test:play-all && npm run play:all)
 }
 
 run_catalog() {

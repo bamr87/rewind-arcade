@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "emulatorjs": "node tools/fetch-emulatorjs.mjs",
     "play:all": "node tools/play-all.mjs",
+    "test:play-all": "node --test tools/test/play-all.test.mjs",
     "play:skifree": "node tools/play-skifree.mjs",
     "play:pellet-panic": "node tools/play-pellet-panic.mjs",
     "play:silo-sentinel": "node tools/play-silo-sentinel.mjs",

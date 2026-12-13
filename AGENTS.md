@@ -33,9 +33,9 @@ Build, test and lint:
 make help                 # every root target
 make play                 # arcade dev server
 make arcade-build         # tsc -b + vite build -> arcade/dist/
-make arcade-play          # the arcade rule suite: every headless bot (npm run play:all)
+make arcade-play          # the arcade rule suite: test:play-all, then every headless bot (play:all)
 make test                 # emulate + catalog suites, then the generated-docs checks
-make check                # arcade build + play:all + emulate check + catalog check + the generated-docs checks
+make check                # arcade build + test:play-all + play:all + emulate check + catalog check + the generated-docs checks
 make docs                 # regenerate docs/systems/README.md's table and the docs index
 make -C emulate check     # shellcheck + config validation + tests
 make -C emulate test-linux    # the emulate suite in Debian containers (bash 5.x, no PyYAML)
@@ -44,7 +44,7 @@ make -C catalog check     # catalog tests + byte-compile
 ./bin/ci --act            # the same YAML via nektos/act (Docker)
 ```
 
-The arcade's gates are `npm run build --prefix arcade` (`strict`, and unused locals or parameters fail the build) and its rule suite, `npm run play:all --prefix arcade`: every headless bot in `arcade/tools/play-*.mjs`, run in turn, failing when any bot does. CI (`arcade.yml`) and `make check` run both.
+The arcade's gates are `npm run build --prefix arcade` (`strict`, and unused locals or parameters fail the build) and its rule suite, `npm run play:all --prefix arcade`: every headless bot in `arcade/tools/play-*.mjs`, run in turn, failing when any bot does. `npm run test:play-all --prefix arcade` checks the runner itself against fixture bots. CI (`arcade.yml`) and `make check` run all three.
 
 ## Layout
 
