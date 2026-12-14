@@ -62,7 +62,7 @@ its own `design` resolution and implements `update(dt)` / `render()` plus whatev
 2. Export a `GameManifest` (title, art, description, and a **config schema**) from `src/games/<your-game>/index.ts`.
 3. Add the manifest to the `GAMES` array in `src/games/registry.ts`.
 4. Give it a cover in `src/ui/esde/PlayCover.tsx`: add a branch `{id === '<your-game>' && <… />}` **and** add the id to the fallback-exclusion array below the branches. A game left out of that file gets the generic fallback cover.
-5. Optional: a headless bot in `tools/play-<your-game>.mjs` with a matching `play:<your-game>` script in `package.json`, as SkiFree and the games after it have.
+5. Optional: a headless bot in `tools/play-<your-game>.mjs` with a matching `play:<your-game>` script in `package.json`, as SkiFree, Pong and the games after SkiFree have.
 
 That's it. The arcade card, routing, HUD, the settings drawer, high-score tracking and pause are all derived from the manifest automatically — no engine or UI file needs to change beyond the cover. Snake and Minesweeper exist mainly to prove this seam: they share zero code with JezzBall — or with each other — yet reuse the entire shell. Minesweeper is turn-based rather than animated, which shows the loop is happy to drive a game where nothing moves on its own.
 
@@ -73,7 +73,7 @@ Each field a game declares becomes a control in the HUD's game settings drawer a
 ## Games
 
 ### Pong (1972)
-Two paddles and a bouncing square. Mouse or W/S for the left paddle; CPU or arrows on the right. First to the target score wins.
+Two paddles and a bouncing square. Mouse or W/S for the left paddle; CPU or arrows on the right (solo, the arrows also move your paddle). Each paddle hit speeds the ball up, to a cap of 560 px/s, and where it strikes the paddle sets the angle. First to the target score wins; the score is 100 per point you took, plus 50 for winning. Settings: points to win (3–15), CPU skill and players. `npm run play:pong` drives the rules headlessly: the serve, wall and paddle bounces, no tunnelling through a paddle at top speed under the 50 ms dt cap, which keys move which paddle, and whole matches won and lost with their scores.
 
 ### JezzBall (1992)
 Grow walls to partition the arena and seal off empty space while balls ricochet. A ball touching a wall **mid-build** shatters it and costs a life. Seal the target % to clear the level; each level adds a ball. Click to build, right-click / scroll / **V** to rotate the wall.

@@ -3,6 +3,9 @@ import { clamp, cfgInt, cfgStr, fmt } from '../../engine/util';
 
 type Phase = 'menu' | 'playing' | 'win' | 'lose';
 
+/** Longest distance, in design px, the ball moves between collision checks. */
+const MAX_BALL_STEP = 8;
+
 export class Pong implements GameInstance {
   readonly design = { width: 840, height: 480 };
 
@@ -115,6 +118,22 @@ export class Pong implements GameInstance {
     });
   }
 
+  /** Read-only state for the headless checks in `tools/play-pong.mjs`. */
+  snapshot() {
+    return {
+      phase: this.phase,
+      mode: this.mode,
+      winScore: this.winScore,
+      leftY: this.leftY,
+      rightY: this.rightY,
+      paddleH: this.paddleH,
+      ball: { ...this.ball },
+      leftScore: this.leftScore,
+      rightScore: this.rightScore,
+      serveT: this.serveT,
+    };
+  }
+
   onKey(code: string, down: boolean) {
     if (down) this.keys.add(code);
     else this.keys.delete(code);
@@ -133,13 +152,13 @@ export class Pong implements GameInstance {
     this.pulse += dt;
     if (this.phase !== 'playing') return;
     const H = this.design.height;
-    const W = this.design.width;
     const speed = 420;
 
-    if (this.keys.has('KeyW') || this.keys.has('ArrowUp') && this.mode === 'ai') {
+    // Solo, the arrows also drive the left paddle; with two players they are P2's alone.
+    if (this.keys.has('KeyW') || (this.keys.has('ArrowUp') && this.mode === 'ai')) {
       this.leftY -= speed * dt;
     }
-    if (this.keys.has('KeyS') || this.keys.has('ArrowDown') && this.mode === 'ai') {
+    if (this.keys.has('KeyS') || (this.keys.has('ArrowDown') && this.mode === 'ai')) {
       this.leftY += speed * dt;
     }
     this.leftY = clamp(this.leftY, 8, H - this.paddleH - 8);
@@ -160,6 +179,19 @@ export class Pong implements GameInstance {
       return;
     }
 
+    // A top-speed ball (560 px/s) at the engine's 50 ms dt cap moves 28 px a frame, more than
+    // the 26 px (paddle width + ball diameter) in which it overlaps a paddle, so one big step can
+    // jump clean over it. Moving in steps of at most MAX_BALL_STEP px keeps every crossing visible.
+    const steps = Math.max(1, Math.ceil((Math.hypot(this.ball.vx, this.ball.vy) * dt) / MAX_BALL_STEP));
+    for (let i = 0; i < steps; i++) {
+      if (this.stepBall(dt / steps)) return;
+    }
+  }
+
+  /** Move the ball by `dt`, bouncing it off walls and paddles; true when a point was scored. */
+  private stepBall(dt: number): boolean {
+    const H = this.design.height;
+    const W = this.design.width;
     this.ball.x += this.ball.vx * dt;
     this.ball.y += this.ball.vy * dt;
 
@@ -192,12 +224,15 @@ export class Pong implements GameInstance {
       this.emitHud();
       if (this.rightScore >= this.winScore) this.finish(false);
       else this.serve(1);
+      return true;
     } else if (this.ball.x > W + 20) {
       this.leftScore++;
       this.emitHud();
       if (this.leftScore >= this.winScore) this.finish(true);
       else this.serve(-1);
+      return true;
     }
+    return false;
   }
 
   render() {
