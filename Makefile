@@ -23,6 +23,11 @@ play: ## Browser arcade (Vite dev server)
 arcade-build: ## Type-check and build the arcade into arcade/dist/
 	npm run build --prefix arcade
 
+.PHONY: arcade-play
+arcade-play: ## Run the arcade rule suite: test the play:all runner, then every headless bot in arcade/tools/play-*.mjs
+	npm run test:play-all --prefix arcade
+	npm run play:all --prefix arcade
+
 .PHONY: arcade-preview
 arcade-preview: ## Serve the production arcade build
 	npm run preview --prefix arcade
@@ -79,8 +84,10 @@ test: ## Run emulate + catalog test suites, then the generated-docs checks
 	@$(MAKE) docs-check
 
 .PHONY: check
-check: ## Arcade build + emulate check + catalog check + generated-docs checks
+check: ## Arcade build + play:all runner test + arcade rule bots (play:all) + emulate check + catalog check + generated-docs checks
 	npm run build --prefix arcade
+	npm run test:play-all --prefix arcade
+	npm run play:all --prefix arcade
 	@$(MAKE) -C emulate check
 	@$(MAKE) -C catalog check
 	@$(MAKE) docs-check
