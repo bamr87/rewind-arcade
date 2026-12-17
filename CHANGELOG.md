@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/bamr87/rewind-arcade/compare/v0.3.1...v0.3.2) (2026-12-17)
+
+
+### Fixed
+
+* **emulate:** pass sort its separator as a separate argument ([30948ed](https://github.com/bamr87/rewind-arcade/commit/30948ed6e1f860ad1aa3dcb24eae4d6943603d1c))
+
 ## [0.3.1](https://github.com/bamr87/rewind-arcade/compare/v0.3.0...v0.3.1) (2026-12-07)
 
 
