@@ -62,7 +62,7 @@ its own `design` resolution and implements `update(dt)` / `render()` plus whatev
 2. Export a `GameManifest` (title, art, description, and a **config schema**) from `src/games/<your-game>/index.ts`.
 3. Add the manifest to the `GAMES` array in `src/games/registry.ts`.
 4. Give it a cover in `src/ui/esde/PlayCover.tsx`: add a branch `{id === '<your-game>' && <… />}` **and** add the id to the fallback-exclusion array below the branches. A game left out of that file gets the generic fallback cover.
-5. Optional: a headless bot in `tools/play-<your-game>.mjs` with a matching `play:<your-game>` script in `package.json`, as SkiFree and the games after it have.
+5. Optional but expected: a headless bot in `tools/play-<your-game>.mjs` with a matching `play:<your-game>` script in `package.json`, as SkiFree and the games after it have. The bots are the arcade's rule suite: `npm run play:all` runs every `tools/play-*.mjs` (a new one joins automatically) and fails when any bot does, and CI (`arcade.yml`) and `make check` run it on every change.
 
 That's it. The arcade card, routing, HUD, the settings drawer, high-score tracking and pause are all derived from the manifest automatically — no engine or UI file needs to change beyond the cover. Snake and Minesweeper exist mainly to prove this seam: they share zero code with JezzBall — or with each other — yet reuse the entire shell. Minesweeper is turn-based rather than animated, which shows the loop is happy to drive a game where nothing moves on its own.
 
