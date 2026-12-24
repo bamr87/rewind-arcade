@@ -20,4 +20,7 @@ concurrency:
 jobs:
   ci:
     uses: bamr87/bamr87/.github/workflows/standard-ci.yml@v2
+    with:
+      test-command: |
+        make test
     secrets: inherit
